@@ -119,3 +119,11 @@ make cv32a6_imac_sv32 WORKDIR=work-excl EXCLUDE_EXTENSIONS="$EXCL"
 - Các lần chạy có exclusion dùng `WORKDIR=work-excl`, lần không loại trừ dùng `work/` mặc định.
 - Không chạy `cv32a65x` và `cv32a60x`.
 - Theo yêu cầu của người dùng, không mở PR cho nhánh `results/3041-act4`, kể cả PR nháp.
+
+## Lần chạy 4: bộ PMP sau khi gộp `act4` mới (1/12)
+
+- Nhánh PR đã có merge `fa62157` của David Harris. `act4` tại `85fed7b` lại conflict ở `config/cores/cva6/ci.yaml`: upstream thêm `PMP_Sm_cfg_L_modify_napot` vào nhóm `PMP_Sm_grain-` (riscv-arch-test#3196).
+- Đã gộp thử ở local (giữ cả hai bên, không push), rồi chạy `EXTENSIONS=PMP make cv64a6_imafdc_sv39` không loại trừ: **76/79 pass, 3 fail**, 385 s.
+- 3 test fail đều nằm trong exclusion sau khi gộp: `PMP_Sm_cfg_L_modify_napot-00`, `PMP_Sm_grain-00`, `PMP_Zalrsc_cfg_wr-00`.
+- `PMP_Sm_cfg_A_tor_zero-00` giờ pass. Upstream đã bỏ exclusion của test này.
+- Log: `summary_cv64_pmp_act4-85fed7b.log`.
